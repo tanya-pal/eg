@@ -1,0 +1,48 @@
+module.exports = [
+  {
+    title: 'Yoga for Beginners - Full Body',
+    youtubeId: 'v7AYKMP6rOE',
+    duration: 20,
+    level: 'beginner',
+    goals: ['relax', 'foundation'],
+    bmiCategories: ['underweight', 'healthy'],
+    thumbnail: 'https://img.youtube.com/vi/v7AYKMP6rOE/maxresdefault.jpg',
+  },
+  {
+    title: 'Low Impact Flow for Joints',
+    youtubeId: 'kd0fBswr_3E',
+    duration: 25,
+    level: 'beginner',
+    goals: ['mobility'],
+    bmiCategories: ['overweight', 'obese'],
+    thumbnail: 'https://img.youtube.com/vi/kd0fBswr_3E/maxresdefault.jpg',
+  },
+  {
+    title: 'Stress Relief Evening Yoga',
+    youtubeId: '4pKly2JojMw',
+    duration: 15,
+    level: 'beginner',
+    goals: ['relax', 'sleep'],
+    bmiCategories: ['healthy', 'overweight'],
+    thumbnail: 'https://img.youtube.com/vi/4pKly2JojMw/maxresdefault.jpg',
+  },
+  {
+    title: 'Core Strength Yoga',
+    youtubeId: '5H2F4o2N5eE',
+    duration: 18,
+    level: 'intermediate',
+    goals: ['strength'],
+    bmiCategories: ['healthy', 'overweight'],
+    thumbnail: 'https://img.youtube.com/vi/5H2F4o2N5eE/maxresdefault.jpg',
+  },
+  {
+    title: 'Morning Mobility Stretch',
+    youtubeId: 'X3-gKPNyrTA',
+    duration: 12,
+    level: 'beginner',
+    goals: ['mobility'],
+    bmiCategories: ['underweight', 'healthy', 'overweight'],
+    thumbnail: 'https://img.youtube.com/vi/X3-gKPNyrTA/maxresdefault.jpg',
+  },
+];
+

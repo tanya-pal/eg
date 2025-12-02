@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoseFit | Gentle Yoga Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <span class="logo-text">PoseFit</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero" data-scroll="#hero">Home</a>
+        <a href="#bmiSection" data-scroll="#bmiSection">BMI</a>
+        <a href="#workoutsSection" data-scroll="#workoutsSection">Workouts</a>
+        <a href="#poseSection" data-scroll="#poseSection">Pose</a>
+        <a href="#profilePanel" data-scroll="#profilePanel">Profile</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Your Gentle Yoga Companion</p>
+          <h1>PoseFit adapts to your body, your goals, and your energy today.</h1>
+          <p>
+            Sign in and let our caring dashboard calculate your BMI, curate yoga flows, and connect you with real-time pose
+            detection, diet charts, and mindful streak tracking.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" data-scroll="#authSection">Start Your Journey</button>
+            <button class="btn ghost" data-scroll="#liveSection">Explore Wellness Tools</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card__badge">Realtime Pose AI</div>
+          <p class="hero-card__title">Deep breath in, shoulders soften, progress awaits.</p>
+          <div class="hero-card__stats">
+            <div><span>720</span>Practice minutes</div>
+            <div><span>24</span>Total sessions</div>
+            <div><span>7</span>Day streak</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="authSection" class="auth">
+        <div class="card">
+          <div class="tabs">
+            <button class="tab active" data-tab="signup">Sign Up</button>
+            <button class="tab" data-tab="login">Log In</button>
+          </div>
+
+          <form id="signupForm" class="form active">
+            <div class="form-grid">
+              <label>Full Name<input type="text" name="name" required /></label>
+              <label>Email<input type="email" name="email" required /></label>
+              <label>Password<input type="password" name="password" required /></label>
+              <label>Age<input type="number" name="age" min="12" max="99" required /></label>
+              <label>Gender
+                <select name="gender" required>
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="non-binary">Non-Binary</option>
+                  <option value="prefer-not">Prefer not to say</option>
+                </select>
+              </label>
+              <label>Weight (kg)<input type="number" name="weightKg" min="25" max="250" required /></label>
+              <label>Height (cm)<input type="number" name="heightCm" min="120" max="220" required /></label>
+            </div>
+            <button class="btn primary full" type="submit">Create Wellness Profile</button>
+            <p class="helper">Already on PoseFit? Switch to log in.</p>
+          </form>
+
+          <form id="loginForm" class="form">
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Password<input type="password" name="password" required /></label>
+            <button class="btn primary full" type="submit">Access Dashboard</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="bmiSection" class="bmi card">
+        <div class="bmi-content">
+          <p class="eyebrow">Understanding Your Body</p>
+          <h2>Gentle BMI Check-In</h2>
+          <p>Enter today’s height and weight to see where you are on the BMI scale. We’ll softly guide you without judgment.</p>
+          <form id="bmiForm" class="bmi-form">
+            <label>Height (cm)<input type="number" name="height" min="120" max="220" required /></label>
+            <label>Weight (kg)<input type="number" name="weight" min="25" max="250" required /></label>
+            <button class="btn primary" type="submit">Calculate BMI</button>
+          </form>
+        </div>
+        <div class="bmi-result">
+          <p class="eyebrow">Result</p>
+          <h3 id="bmiResult">--</h3>
+          <p id="bmiCategory">Awaiting input</p>
+          <small id="bmiMessage">Your insights will appear here.</small>
+          <ul class="bmi-categories">
+            <li><strong>Under 18.5</strong> · Underweight</li>
+            <li><strong>18.5 - 24.9</strong> · Healthy</li>
+            <li><strong>25 - 29.9</strong> · Overweight</li>
+            <li><strong>30+</strong> · Obese</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="workoutsSection" class="workouts">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Curated Workouts</p>
+            <h2>Your Personalized Flow Tools</h2>
+            <p class="section-lead">Pick what you need right now — AI sessions, YouTube videos, or the full exercise list.</p>
+          </div>
+          <div class="workout-buttons">
+            <button class="btn primary" id="heroAiBtn">AI Recommended Exercises</button>
+            <button class="btn secondary" id="heroYoutubeBtn">YouTube Recommendation</button>
+            <button class="btn ghost" id="heroLibraryBtn">Exercise List</button>
+          </div>
+        </div>
+        <div id="workoutGallery" class="workout-grid">
+          <!-- cards populated dynamically -->
+        </div>
+      </section>
+
+      <section id="poseSection" class="pose card">
+        <div>
+          <p class="eyebrow">Real-Time Pose Detection</p>
+          <h2>Your caring guide to perfect alignment</h2>
+          <p>We’ll count your reps and help you improve. Launch the camera when you feel ready.</p>
+        </div>
+        <div class="pose-stage">
+          <div class="pose-screen">
+            <div class="pose-icon">📷</div>
+            <p>Start your camera to begin</p>
+          </div>
+          <button class="btn secondary" id="poseDetectButton">Start Pose Detection</button>
+        </div>
+        <div class="pose-how">
+          <h4>How it works</h4>
+          <ul>
+            <li>Position yourself in frame with good lighting</li>
+            <li>The AI detects your pose and offers guidance</li>
+            <li>We count your reps automatically as you move</li>
+            <li>Receive real-time feedback on posture</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="profilePanel" class="profile-panel hidden">
+        <div class="card">
+          <div>
+            <p class="eyebrow">Welcome Back</p>
+            <h2 id="welcomeName">Welcome, yogi!</h2>
+            <p>Your personal metrics are saved. Update them anytime to refresh recommendations.</p>
+          </div>
+          <div class="profile-grid">
+            <div>
+              <span class="metric-label">BMI</span>
+              <span id="profileBmi" class="metric-value">--</span>
+              <small id="profileBmiCategory">--</small>
+            </div>
+            <div>
+              <span class="metric-label">Current Streak</span>
+              <span id="profileStreak" class="metric-value">--</span>
+              <small>days</small>
+            </div>
+            <div>
+              <span class="metric-label">Practice Minutes</span>
+              <span id="profileMinutes" class="metric-value">--</span>
+            </div>
+            <div>
+              <span class="metric-label">Total Reps</span>
+              <span id="profileReps" class="metric-value">--</span>
+            </div>
+            <div>
+              <span class="metric-label">Age</span>
+              <span id="profileAge" class="metric-value">--</span>
+              <small>years</small>
+            </div>
+            <div>
+              <span class="metric-label">Height</span>
+              <span id="profileHeight" class="metric-value">--</span>
+              <small>cm</small>
+            </div>
+            <div>
+              <span class="metric-label">Weight</span>
+              <span id="profileWeight" class="metric-value">--</span>
+              <small>kg</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <h2>Your Progress</h2>
+        <p class="section-lead">Everything you need to stay motivated lives here.</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p>Total Sessions</p>
+            <h3 id="totalSessions">--</h3>
+            <small>75% to next milestone</small>
+            <div class="progress"><span style="width: 75%"></span></div>
+          </div>
+          <div class="stat-card">
+            <p>Practice Time</p>
+            <h3 id="practiceMinutes">--</h3>
+            <small>60% to 1000 min goal</small>
+            <div class="progress"><span style="width: 60%"></span></div>
+          </div>
+          <div class="stat-card">
+            <p>Current Streak</p>
+            <h3 id="currentStreak">--</h3>
+            <small>3 days to personal best</small>
+            <div class="progress"><span style="width: 40%"></span></div>
+          </div>
+          <div class="stat-card">
+            <p>Total Reps</p>
+            <h3 id="totalReps">--</h3>
+            <small>83% to 1500 rep goal</small>
+            <div class="progress"><span style="width: 83%"></span></div>
+          </div>
+        </div>
+
+        <div class="recommendations">
+          <article class="rec-card">
+            <div>
+              <p class="eyebrow">AI Recommendations</p>
+              <h3>Personalized Sessions</h3>
+              <p>Curated routines based on your BMI and gender.</p>
+            </div>
+            <button class="btn secondary" id="btnAi">Get AI Suggestions</button>
+          </article>
+          <article class="rec-card">
+            <div>
+              <p class="eyebrow">YouTube Recommendation</p>
+              <h3>Watch & Flow</h3>
+              <p>Shortlisted YouTube videos to match your practice level.</p>
+            </div>
+            <button class="btn secondary" id="btnYoutube">Browse Videos</button>
+          </article>
+          <article class="rec-card">
+            <div>
+              <p class="eyebrow">Exercise Library</p>
+              <h3>Choose Your Flow</h3>
+              <p>See detailed benefits and pick what feels right today.</p>
+            </div>
+            <button class="btn secondary" id="btnLibrary">View Library</button>
+          </article>
+        </div>
+
+        <div class="dashboard-lists">
+          <article class="achievements-card">
+            <div class="card-header">
+              <p class="eyebrow">Recent Achievements</p>
+              <span class="badge">New</span>
+            </div>
+            <div id="achievementsList" class="achievements-list">
+              <p class="muted">Complete a session to unlock your first badge.</p>
+            </div>
+          </article>
+          <article class="affirmation-card">
+            <p class="eyebrow">Gentle Reminder</p>
+            <h3>You’re doing amazing!</h3>
+            <p>Keep up the beautiful practice. Every mindful moment counts.</p>
+          </article>
+        </div>
+
+        <div class="results-panel hidden" id="resultsPanel">
+          <div class="panel-header">
+            <h3 id="resultsTitle">Recommendations</h3>
+            <button class="btn ghost" id="resultsClose">Close</button>
+          </div>
+          <div id="resultsContent" class="results-content"></div>
+        </div>
+      </section>
+
+      <section id="liveSection" class="live-tools hidden">
+        <div class="card">
+          <div>
+            <p class="eyebrow">Live Guidance</p>
+            <h2>Real-Time Pose + Diet Intelligence</h2>
+            <p>Launch our ML companions directly from your dashboard whenever you are ready.</p>
+          </div>
+          <div class="live-actions">
+            <button class="btn primary" id="btnLiveYoga">Start Live Yoga</button>
+            <button class="btn secondary" id="btnDietChart">View Diet Chart</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button id="chatbotButton" class="chatbot-button" title="Open PoseFit Chatbot">
+      <span>💬</span>
+      <span>Need guidance?</span>
+    </button>
+
+    <footer class="site-footer">
+      <p>You’re doing amazing. Keep up the beautiful practice — every mindful moment counts.</p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
+
